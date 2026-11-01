@@ -14,15 +14,9 @@ static unsigned char lock_code[256] =
   [0x3A] = CAPS_LOCK
 };
 
-//static unsigned char arrows[256] = 
-//{
-//   [0x48] = UP, 
-//    [0x50] = DOWN, 
-//    [0x4B] = LEFT, 
-//    [0x4D] = RIGHT
-//};
 
-static char key_map[256] = {
+static char key_map[256] = 
+{
     0,    0,    '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
     '-',  '=',  '\b', '\t', 'q', 'w', 'e', 'r', 't', 'y', 'u',
     'i',  'o',  'p', '[', ']', '\n', 0,   'a', 's', 'd', 'f',
@@ -31,7 +25,8 @@ static char key_map[256] = {
     [0x56] = '\\'
 };
 
-static char shift_key_map[256] = {
+static char shift_key_map[256] = 
+{
     0, 0, '!', '"', POUND, '$', '%', '^', '&', '*', '(', ')',
     '_', '+', '\b', ' ', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U',
     'I', 'O', 'P', '{', '}', '\n', '\n', 'A', 'S', 'D', 'F', 'G',
@@ -48,12 +43,14 @@ static unsigned char keyboard_read(void)
     char ch;
 
     scan_code = in_byte(0x60); //# this makes scan_code read the serial byte at 0x60
-    if (scan_code == 0xE0) {   //# if the scan code is 0xE0 (the 0xE0 is extended sign, warning the next byte is the extended keyboard code) 
+    if (scan_code == 0xE0) 
+    {   //# if the scan code is 0xE0 (the 0xE0 is extended sign, warning the next byte is the extended keyboard code) 
         flag |= E0_SIGN;       // it does the OR bitwise with current flag value 
         return 0;		//THIS IS WHERE THE CODE FOR HANDLING THE ARROW KEYS GO !!!!!!!
     }
 
-    if (flag & E0_SIGN) {
+    if (flag & E0_SIGN) 
+    {
         flag &= ~E0_SIGN;
 	if(scan_code & 0x80)
 	{
@@ -70,7 +67,8 @@ static unsigned char keyboard_read(void)
 		
     }
 
-    if (scan_code & 0x80) {
+    if (scan_code & 0x80) 
+    {
         flag &= ~(shift_code[scan_code]);	// this saves state of the flag, for if caps and shift are used, turns the 0x04(caps on) to 0x06(caps and shift pressed) 
         return 0;				// but then when shift is released, it does the & ~ which compliments the bits and can set 0x06 back to 0x04 for just caps
     }
@@ -78,14 +76,17 @@ static unsigned char keyboard_read(void)
     flag |= shift_code[scan_code];
     flag ^= lock_code[scan_code];
 
-    if (flag & SHIFT) {
+    if (flag & SHIFT) 
+    {
         ch = shift_key_map[scan_code];
     }
-    else {
+    else 
+    {
         ch = key_map[scan_code];
     }
     
-    if (flag & CAPS_LOCK) { 
+    if (flag & CAPS_LOCK) 
+    { 
         if('a' <= ch && ch <= 'z')
             ch -= 32;
         else if('A' <= ch && ch <= 'Z')

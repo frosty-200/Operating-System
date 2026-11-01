@@ -2,15 +2,16 @@
 #include "stdint.h"
 
 int main(void)
-{
-    while (1) {
-        printf("\n hello there from user 1\n");
-        waitu();
-	
-	for(int i = 0; i < 10; i++)
-	{
-		printf("%d", i);
-	}
+{   
+    //char* p = (char*)0xffff800000200200;
+    //*p =1;
+    printf("\nprocess1\n");
+    sleepu(200);
+
+    for(int i = 0; i < 10; i++)
+    {
+	    printf("%d", i);
     }
     return 0;
+
 }

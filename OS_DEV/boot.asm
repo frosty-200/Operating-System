@@ -2,11 +2,18 @@
 [ORG 0x7c00]
 
 start:
+    jmp short main
+    nop
+    times 33 db 0   ; Fake a small BPB area. Finicky BIOSes will overwrite 
+
+main:
+    cli
     xor ax,ax   
     mov ds,ax
     mov es,ax  
     mov ss,ax
     mov sp,0x7c00
+    sti
 
 TestDiskExtension:
     mov [DriveId],dl

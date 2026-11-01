@@ -13,7 +13,14 @@ gcc -std=c99 -mcmodel=large -ffreestanding -fno-stack-protector -mno-red-zone -c
 gcc -std=c99 -mcmodel=large -ffreestanding -fno-stack-protector -mno-red-zone -c lib.c 
 gcc -std=c99 -mcmodel=large -ffreestanding -fno-stack-protector -mno-red-zone -c keyboard.c 
 ld -nostdlib -T link.lds -o kernel kernel.o main.o trapa.o trap.o liba.o print.o debug.o memory.o keyboard.o process.o syscall.o lib.o
-objcopy -O binary kernel kernel.bin 
+objcopy -O binary kernel kernel.bin
+
+
+
+# 1. Create a pristine, blank 10MB file filled with zeros first
+dd if=/dev/zero of=boot.img bs=512 count=20000
+
+
 dd if=boot.bin of=boot.img bs=512 count=1 conv=notrunc
 dd if=loader.bin of=boot.img bs=512 count=5 seek=1 conv=notrunc
 dd if=kernel.bin of=boot.img bs=512 count=100 seek=6 conv=notrunc

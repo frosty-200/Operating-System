@@ -3,10 +3,7 @@
 
 int main(void)
 {
-    int64_t counter = 0;
-
-    while (1) {
-        counter++;
-    }
-    return 0;
+	printf("\n");
+	printf("hello from user 3, finally in the game\n\0");
+	return 0;
 }
