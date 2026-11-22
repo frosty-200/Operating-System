@@ -1,17 +1,9 @@
 #include "lib.h"
-#include "stdint.h"
 
 int main(void)
-{   
-    //char* p = (char*)0xffff800000200200;
-    //*p =1;
-    printf("\nprocess1\n");
-    sleepu(200);
-
-    for(int i = 0; i < 10; i++)
-    {
-	    printf("%d", i);
+{
+    while (1) {
+        waitu();
     }
     return 0;
-
 }

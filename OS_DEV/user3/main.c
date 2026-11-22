@@ -3,7 +3,12 @@
 
 int main(void)
 {
-	printf("\n");
-	printf("hello from user 3, finally in the game\n\0");
-	return 0;
+    int64_t counter = 0;
+
+    while (1) {
+        if (counter % 100000000 == 0)
+            //printf("process3 %d\n",counter);
+        counter++;
+    }
+    return 0;
 }

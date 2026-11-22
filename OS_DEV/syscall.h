@@ -7,7 +7,7 @@
 typedef int (*SYSTEMCALL)(int64_t *argptr);
 void init_system_call(void);
 void system_call(struct TrapFrame *tf);
-
+static int sys_keyboard_read(int64_t* argptr);
 
 
 #endif

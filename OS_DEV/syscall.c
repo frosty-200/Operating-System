@@ -1,17 +1,20 @@
 #include "syscall.h"
 #include "print.h"
 #include "process.h"
+#include "keyboard.h"
 #include "debug.h"
 #include "stddef.h"
+#include "memory.h"
 
 static SYSTEMCALL system_calls[10];
-
+//==========================================================================================
 static int sys_write(int64_t *argptr)
 {    
-    write_screen((char*)argptr[0], (int)argptr[1], 0xe);  
+    write_screen((char*)argptr[0], (int)argptr[1], 0x4);  
     return (int)argptr[1];
 }
 
+//==========================================================================================
 static int sys_sleep(int64_t* argptr)
 {
   uint64_t old_ticks;
@@ -22,18 +25,20 @@ static int sys_sleep(int64_t* argptr)
   old_ticks - ticks;
   
   while(ticks - old_ticks < sleep_ticks)
-  {
+  { 
     sleep(-1);
     ticks = get_ticks();
   }
   return 0;
 }
 
+//==========================================================================================
 static int sys_exit(int64_t *argptr)
 {
     exit();
     return 0;
 }
+//==========================================================================================
 
 static int sys_wait(int64_t *argptr)
 {
@@ -41,21 +46,37 @@ static int sys_wait(int64_t *argptr)
     return 0;
 }
 
+//==========================================================================================
+static int sys_keyboard_read(int64_t *argptr)
+{
+	return read_key_buffer();
+}
+
+//==========================================================================================
+static int sys_get_total_memory(int64_t* argptr)
+{
+	return get_total_memory();
+}
+
+//==========================================================================================
 void init_system_call(void)
 {
     system_calls[0] = sys_write;
-    system_calls[1] = sys_sleep;
+    system_calls[1] = sys_sleep; 	// this is the order the calls are made in by the asm files
     system_calls[2] = sys_exit;
     system_calls[3] = sys_wait;
+    system_calls[4] = sys_keyboard_read;
+    system_calls[5] = sys_get_total_memory;
 }
 
+//==========================================================================================
 void system_call(struct TrapFrame *tf)
 {
     int64_t i = tf->rax;
     int64_t param_count = tf->rdi;
     int64_t *argptr = (int64_t*)tf->rsi;
 
-    if (param_count < 0 || i  > 3 || i < 0) { 
+    if (param_count < 0 || i  > 4 || i < 0) { 
         tf->rax = -1;
         return;
     }

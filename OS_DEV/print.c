@@ -235,7 +235,7 @@ int printk(const char *format, ...)
         }     
     }
 
-    write_screen(buffer, buffer_size, 0xf);
+    write_screen(buffer, buffer_size, 0x8);
     va_end(args);
 
     return buffer_size;

@@ -151,7 +151,7 @@ void sleep(int wait)
   process = process_control->current_process;
   process->state = PROC_SLEEP;
   process->wait = wait;
-  printk("this is the process stack %x\n",&process->stack);
+  //printk("this is the process stack %x\n",&process->stack);
 
   
   append_list_tail(&process_control->wait_list, (struct List*)process);

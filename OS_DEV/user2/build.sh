@@ -3,5 +3,4 @@ gcc -std=c99 -mcmodel=large -ffreestanding -fno-stack-protector -mno-red-zone -c
 ld -nostdlib -Tlink.lds  -o user start.o main.o lib.a 
 objcopy -O binary user user2.bin
 
-
 mv user2.bin ../user2.bin
