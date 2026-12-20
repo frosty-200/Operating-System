@@ -50,7 +50,20 @@ void init_memory(void)
 
 uint64_t get_total_memory(void)
 {
-	return total_mem/1024/1024;
+	uint64_t whole_ram = total_mem/1024/1024;
+	uint64_t remain = ((whole_ram % 1000) + 5) / 10;
+	uint64_t whole = whole_ram / 1000;
+	
+	if(remain < 10)
+	{
+		printk("%u.0%u GB\n", whole, remain);
+	}
+	else
+	{
+		printk("%u.%u GB\n", whole, remain);
+	}
+
+	return whole_ram;
 }
 
 static void free_region(uint64_t v, uint64_t e)
