@@ -12,6 +12,11 @@ static void cmd_get_total_memory(void)
     printf("Total Memory is %u.%uGB\n", whole, remain);
 }
 
+static void cmd_get_dir(void)
+{
+    get_diru();
+}
+
 static int read_cmd(char *buffer)
 {
     char ch[2] = { 0 };
@@ -46,16 +51,22 @@ static int parse_cmd(char *buffer, int buffer_size)
     if (buffer_size == 8 && (!memcmp("totalmem", buffer, 8))) {
         cmd = 0;
     }
+    else if (buffer_size == 2 && (!memcmp("ls", buffer, 2))) {
+        cmd = 1;
+    }
 
     return cmd;
 }
 
 static void execute_cmd(int cmd)
 { 
-    CmdFunc cmd_list[1] = {cmd_get_total_memory};
+    CmdFunc cmd_list[2] = {
+        cmd_get_total_memory,
+        cmd_get_dir
+    };
     
-    if (cmd == 0) {       
-        cmd_list[0]();
+    if (cmd >= 0 && cmd < 2) {       
+        cmd_list[cmd]();
     }
 }
 
@@ -66,6 +77,10 @@ int main(void)
     int cmd = 0;
 
     while (1) {
+	for(int i = 0; i < 80; i++)
+	{
+		buffer[i] = 0;
+	}
         printf("shell# ");
         buffer_size = read_cmd(buffer);
 

@@ -70,7 +70,8 @@ uint64_t get_total_memory(void)
 
 void direct(void)	//this is my made up syscall
 {
-	printk("returning from the directory function\n");
+
+	printk("%s\n%s\n%s\n","Documents", "Downloads", "Desktop");
 }
 
 static void free_region(uint64_t v, uint64_t e)
