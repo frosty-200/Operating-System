@@ -50,6 +50,7 @@ void free_page(uint64_t map, uint64_t v, uint64_t e);
 bool setup_uvm(uint64_t map, uint64_t start, int size);
 uint64_t setup_kvm(void);
 uint64_t get_total_memory(void);
+void direct(void);
 
 
 #endif

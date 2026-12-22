@@ -7,7 +7,9 @@ static void cmd_get_total_memory(void)
     uint64_t total;
     
     total = get_total_memoryu();
-    printf("Total Memory is %dMB\n", total);
+    uint64_t remain = (total % 1000) / 10;
+    uint64_t whole = total / 1000;
+    printf("Total Memory is %u.%uGB\n", whole, remain);
 }
 
 static int read_cmd(char *buffer)

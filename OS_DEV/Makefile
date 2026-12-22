@@ -2,7 +2,7 @@ $(shell ./build.sh)
 
 QEMU      := qemu-system-x86_64
 CPU       := qemu64,pdpe1gb=on
-MEM       := 8192
+MEM       := 32864
 DISK      := boot.img
 FORMAT    := raw
 

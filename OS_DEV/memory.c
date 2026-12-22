@@ -50,20 +50,27 @@ void init_memory(void)
 
 uint64_t get_total_memory(void)
 {
+
+	char memstr[32];
+
 	uint64_t whole_ram = total_mem/1024/1024;
-	uint64_t remain = ((whole_ram % 1000) + 5) / 10;
-	uint64_t whole = whole_ram / 1000;
+	uint64_t remain = whole_ram % 1000;
 	
 	if(remain < 10)
 	{
-		printk("%u.0%u GB\n", whole, remain);
+		return whole_ram;
 	}
 	else
 	{
-		printk("%u.%u GB\n", whole, remain);
+		return whole_ram;
 	}
 
-	return whole_ram;
+	return 0;
+}
+
+void direct(void)	//this is my made up syscall
+{
+	printk("returning from the directory function\n");
 }
 
 static void free_region(uint64_t v, uint64_t e)

@@ -13,5 +13,6 @@ void memmove(void* dst, void* src, int size);
 void memcpy(void* dst, void* src, int size);
 int memcmp(void* src1, void* src2, int size);
 int get_total_memoryu(void);
+int get_diru(void);
 
 #endif

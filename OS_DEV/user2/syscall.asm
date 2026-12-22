@@ -6,6 +6,7 @@ global exitu
 global waitu
 global keyboard_readu
 global get_total_memoryu
+global get_diru
 
 writeu:
   sub rsp,16
@@ -56,6 +57,12 @@ keyboard_readu:
 
 get_total_memoryu:
 	mov eax, 5
+	xor edi, edi
+	int 0x80
+	ret
+
+get_diru:
+	mov eax, 6
 	xor edi, edi
 	int 0x80
 	ret
